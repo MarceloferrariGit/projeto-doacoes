@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Doações</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Sistema de Cadastro de Doações</h1>
+    <nav>
+      <button data-tab="pessoas">Pessoas</button>
+      <button data-tab="doacoes">Doações</button>
+      <button data-tab="relatorios">Relatórios</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Cadastro de Pessoas -->
+    <section id="pessoas" class="tab active">
+      <h2>Cadastro de Pessoas</h2>
+      <form id="formPessoa">
+        <label>Tipo:
+          <select id="tipoPessoa">
+            <option value="doador">Doador</option>
+            <option value="voluntario">Voluntário</option>
+            <option value="beneficiario">Beneficiário</option>
+          </select>
+        </label>
+        <label>Nome:
+          <input type="text" id="nomePessoa" required>
+        </label>
+        <label>Contato:
+          <input type="text" id="contatoPessoa" required>
+        </label>
+        <button type="submit">Salvar</button>
+      </form>
+
+      <h3>Lista de Pessoas</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Nome</th>
+            <th>Contato</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="listaPessoas"></tbody>
+      </table>
+    </section>
+
+    <!-- Gestão de Doações -->
+    <section id="doacoes" class="tab">
+      <h2>Gestão de Doações</h2>
+      <form id="formDoacao">
+        <label>Doador:
+          <select id="doadorSelect"></select>
+        </label>
+        <label>Tipo de item:
+          <input type="text" id="tipoItem" required>
+        </label>
+        <label>Quantidade:
+          <input type="number" id="quantidadeItem" min="1" required>
+        </label>
+        <button type="submit">Registrar Doação</button>
+      </form>
+
+      <h3>Doações Registradas</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Doador</th>
+            <th>Item</th>
+            <th>Quantidade</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody id="listaDoacoes"></tbody>
+      </table>
+
+      <h3>Estoque de Alimentos</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Quantidade Total</th>
+          </tr>
+        </thead>
+        <tbody id="estoqueAlimentos"></tbody>
+      </table>
+    </section>
+
+    <!-- Relatórios -->
+    <section id="relatorios" class="tab">
+      <h2>Relatórios e Comunicação</h2>
+      <div id="resumoImpacto"></div>
+
+      <h3>Notificações (simples)</h3>
+      <button id="btnSimularNotificacao">Simular envio de atualização</button>
+      <div id="logNotificacoes"></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
